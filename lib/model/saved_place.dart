@@ -12,6 +12,10 @@ class SavedPlace {
     this.isFavorite = false,
     this.note = '',
     this.isCustom = false,
+    this.sourceName,
+    this.sourceUrl,
+    this.description,
+    this.theme,
   });
 
   final String id;
@@ -21,11 +25,19 @@ class SavedPlace {
   final bool isFavorite;
   final String note;
   final bool isCustom;
+  final String? sourceName;
+  final String? sourceUrl;
+  final String? description;
+  final PlaceTheme? theme;
 
   factory SavedPlace.fromCurated(TravelPlace place) => SavedPlace(
         id: place.id,
         title: place.nameJa,
         position: place.position,
+        sourceName: place.isExternal ? place.sourceName : null,
+        sourceUrl: place.isExternal ? place.sourceUrl : null,
+        description: place.isExternal ? place.descriptionJa : null,
+        theme: place.isExternal ? place.theme : null,
       );
 
   SavedPlace copyWith({
@@ -41,6 +53,10 @@ class SavedPlace {
         isFavorite: isFavorite ?? this.isFavorite,
         note: note ?? this.note,
         isCustom: isCustom,
+        sourceName: sourceName,
+        sourceUrl: sourceUrl,
+        description: description,
+        theme: theme,
       );
 
   Map<String, dynamic> toJson() => {
@@ -52,6 +68,10 @@ class SavedPlace {
         'isFavorite': isFavorite,
         'note': note,
         'isCustom': isCustom,
+        if (sourceName != null) 'sourceName': sourceName,
+        if (sourceUrl != null) 'sourceUrl': sourceUrl,
+        if (description != null) 'description': description,
+        if (theme != null) 'theme': theme!.name,
       };
 
   factory SavedPlace.fromJson(Map<dynamic, dynamic> json) {
@@ -70,6 +90,12 @@ class SavedPlace {
       isFavorite: json['isFavorite'] == true,
       note: json['note'] as String? ?? '',
       isCustom: json['isCustom'] == true,
+      sourceName: json['sourceName'] as String?,
+      sourceUrl: json['sourceUrl'] as String?,
+      description: json['description'] as String?,
+      theme: PlaceTheme.values
+          .where((value) => value.name == json['theme'])
+          .firstOrNull,
     );
   }
 }

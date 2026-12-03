@@ -11,6 +11,7 @@ import 'package:ticket_app/l10n/app_localizations.dart';
 import 'package:ticket_app/model/saved_place.dart';
 import 'package:ticket_app/model/travel_place.dart';
 import 'package:ticket_app/screen/place_dialogs.dart';
+import 'package:ticket_app/screen/external_recommendations_screen.dart';
 import 'package:ticket_app/screen/travel_place_sheet.dart';
 import 'package:ticket_app/state/saved_places_controller.dart';
 
@@ -147,7 +148,7 @@ class _DiscoveryScreenState extends ConsumerState<DiscoveryScreen> {
         _showRecommendations ? recommendations.length : _visiblePlaces.length;
     final colors = Theme.of(context).colorScheme;
     final customMarkers = saved.values
-        .where((place) => place.isCustom)
+        .where((place) => place.isCustom || place.sourceUrl != null)
         .where((place) =>
             _bounds == null || isInsideBounds(place.position, _bounds!))
         .take(12);
@@ -296,6 +297,29 @@ class _DiscoveryScreenState extends ConsumerState<DiscoveryScreen> {
                   const SizedBox(height: 5),
                   Text(l10n.curated_note,
                       style: Theme.of(context).textTheme.bodySmall),
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: TextButton.icon(
+                      onPressed: () => Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (_) => ExternalRecommendationsScreen(
+                            center: _camera.target,
+                            bounds: _bounds ??
+                                LatLngBounds(
+                                  southwest: LatLng(
+                                      _camera.target.latitude - .1,
+                                      _camera.target.longitude - .1),
+                                  northeast: LatLng(
+                                      _camera.target.latitude + .1,
+                                      _camera.target.longitude + .1),
+                                ),
+                          ),
+                        ),
+                      ),
+                      icon: const Icon(Icons.travel_explore, size: 18),
+                      label: Text(l10n.external_pilot_button),
+                    ),
+                  ),
                 ],
               ),
             ),

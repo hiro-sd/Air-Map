@@ -36,6 +36,7 @@ class TravelPlace {
     required this.sourceName,
     required this.sourceUrl,
     required this.reviewedOn,
+    this.isExternal = false,
   });
 
   final String id;
@@ -52,6 +53,7 @@ class TravelPlace {
   final String sourceName;
   final String sourceUrl;
   final String reviewedOn;
+  final bool isExternal;
 
   String name(BuildContext context) =>
       Localizations.localeOf(context).languageCode == 'ja' ? nameJa : nameEn;

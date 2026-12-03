@@ -958,4 +958,63 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get yonaguni_airport_snippet => '沖縄県八重山郡与那国町にある空港';
+
+  @override
+  String get external_pilot_button => 'この地域から見つける';
+
+  @override
+  String get external_pilot_title => '国内の新しい場所';
+
+  @override
+  String get external_pilot_intro =>
+      '地図の中心付近でWikipediaの位置情報付き記事を探します。同じ候補を既存ルールとAIで比較できます。';
+
+  @override
+  String get external_pilot_loading => '地図付近の候補を取得しています…';
+
+  @override
+  String get external_pilot_error => '候補を取得できませんでした。通信状態を確認して再試行してください。';
+
+  @override
+  String get external_pilot_retry => '再試行';
+
+  @override
+  String get external_pilot_empty => '条件に合う候補がありません。';
+
+  @override
+  String external_pilot_counts(int rawCount, int filteredCount) {
+    return '取得 $rawCount 件・候補 $filteredCount 件から推薦';
+  }
+
+  @override
+  String external_pilot_partial(int successfulSearches, int totalSearches) {
+    return '$successfulSearches / $totalSearches 地点の結果を表示中。残りは取得できませんでした。';
+  }
+
+  @override
+  String get external_pilot_source_note =>
+      '候補と短い説明の出典: Wikipedia / Wikidata。記事名による仮分類です。訪問前に詳細と公開状況を確認してください。';
+
+  @override
+  String get external_outside_japan => '現在の地図の中心が日本の陸地にありません。国内の場所へ移動してください。';
+
+  @override
+  String get external_zoom_in => '検索範囲が広すぎます。国内の街が見えるまで地図を拡大してください。';
+
+  @override
+  String get external_rules_tab => '既存ルール';
+
+  @override
+  String get external_ai_tab => 'AI選定';
+
+  @override
+  String get external_ai_unconfigured =>
+      'AIはまだ接続されていません。APIキーを安全なサーバーに設定すると比較できます。';
+
+  @override
+  String get external_ai_error => 'AIから有効な候補を取得できませんでした。接続とサーバー設定を確認してください。';
+
+  @override
+  String get external_ai_note =>
+      'AIは表示された実在候補のIDだけを選びます。推薦理由はAI生成なので出典で確認してください。';
 }

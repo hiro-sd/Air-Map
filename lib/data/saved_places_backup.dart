@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:ticket_app/model/saved_place.dart';
+import 'package:ticket_app/model/travel_place.dart';
 
 const savedPlacesBackupMaxBytes = 5 * 1024 * 1024;
 const _backupFormat = 'travel-map-saved-places';
@@ -80,5 +81,16 @@ bool _validPlace(Map<dynamic, dynamic> raw) {
       raw['isFavorite'] is bool &&
       note is String &&
       note.length <= 10000 &&
-      raw['isCustom'] is bool;
+      raw['isCustom'] is bool &&
+      _optionalText(raw['sourceName'], 200) &&
+      _optionalText(raw['description'], 2000) &&
+      (raw['sourceUrl'] == null ||
+          (raw['sourceUrl'] is String &&
+              raw['sourceUrl'].length <= 1000 &&
+              Uri.tryParse(raw['sourceUrl'])?.scheme == 'https')) &&
+      (raw['theme'] == null ||
+          PlaceTheme.values.any((theme) => theme.name == raw['theme']));
 }
+
+bool _optionalText(dynamic value, int maxLength) =>
+    value == null || (value is String && value.length <= maxLength);

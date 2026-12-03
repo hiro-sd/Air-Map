@@ -1975,6 +1975,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'An airport located in Yonaguni, Okinawa Prefecture'**
   String get yonaguni_airport_snippet;
+
+  /// No description provided for @external_pilot_button.
+  ///
+  /// In en, this message translates to:
+  /// **'Discover around here'**
+  String get external_pilot_button;
+
+  /// No description provided for @external_pilot_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Places across Japan'**
+  String get external_pilot_title;
+
+  /// No description provided for @external_pilot_intro.
+  ///
+  /// In en, this message translates to:
+  /// **'Find geotagged Wikipedia articles around the map center. Compare the same candidates using fixed rules and AI.'**
+  String get external_pilot_intro;
+
+  /// No description provided for @external_pilot_loading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading nearby places…'**
+  String get external_pilot_loading;
+
+  /// No description provided for @external_pilot_error.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load places. Check your connection and try again.'**
+  String get external_pilot_error;
+
+  /// No description provided for @external_pilot_retry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get external_pilot_retry;
+
+  /// No description provided for @external_pilot_empty.
+  ///
+  /// In en, this message translates to:
+  /// **'No matching candidates were found.'**
+  String get external_pilot_empty;
+
+  /// No description provided for @external_pilot_counts.
+  ///
+  /// In en, this message translates to:
+  /// **'{rawCount} retrieved · {filteredCount} candidates ranked'**
+  String external_pilot_counts(int rawCount, int filteredCount);
+
+  /// No description provided for @external_pilot_partial.
+  ///
+  /// In en, this message translates to:
+  /// **'Showing results from {successfulSearches} of {totalSearches} search points. The others could not be loaded.'**
+  String external_pilot_partial(int successfulSearches, int totalSearches);
+
+  /// No description provided for @external_pilot_source_note.
+  ///
+  /// In en, this message translates to:
+  /// **'Candidates and short descriptions: Wikipedia / Wikidata. Title-based categories are provisional. Check the source and current access before visiting.'**
+  String get external_pilot_source_note;
+
+  /// No description provided for @external_outside_japan.
+  ///
+  /// In en, this message translates to:
+  /// **'The map center is outside Japan\'s land area. Move to a place in Japan.'**
+  String get external_outside_japan;
+
+  /// No description provided for @external_zoom_in.
+  ///
+  /// In en, this message translates to:
+  /// **'The search area is too wide. Zoom in to a town in Japan.'**
+  String get external_zoom_in;
+
+  /// No description provided for @external_rules_tab.
+  ///
+  /// In en, this message translates to:
+  /// **'Fixed rules'**
+  String get external_rules_tab;
+
+  /// No description provided for @external_ai_tab.
+  ///
+  /// In en, this message translates to:
+  /// **'AI selection'**
+  String get external_ai_tab;
+
+  /// No description provided for @external_ai_unconfigured.
+  ///
+  /// In en, this message translates to:
+  /// **'AI is not connected yet. Configure an API key on a secure server to compare results.'**
+  String get external_ai_unconfigured;
+
+  /// No description provided for @external_ai_error.
+  ///
+  /// In en, this message translates to:
+  /// **'AI did not return valid candidates. Check the connection and server settings.'**
+  String get external_ai_error;
+
+  /// No description provided for @external_ai_note.
+  ///
+  /// In en, this message translates to:
+  /// **'AI can select only IDs from the real candidate list. AI-written reasons should be checked against the source.'**
+  String get external_ai_note;
 }
 
 class _AppLocalizationsDelegate

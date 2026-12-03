@@ -25,12 +25,15 @@ class PlaceRecommendation {
 List<PlaceRecommendation> recommendPlaces({
   required List<TravelPlace> catalog,
   required Map<String, SavedPlace> savedPlaces,
+  List<TravelPlace>? preferenceCatalog,
   int limit = 3,
   int rotation = 0,
 }) {
   if (limit <= 0 || catalog.isEmpty) return const [];
 
-  final catalogById = {for (final place in catalog) place.id: place};
+  final catalogById = {
+    for (final place in preferenceCatalog ?? catalog) place.id: place,
+  };
   final themeSignals = <PlaceTheme, _ThemeSignal>{};
   final savedSignals = <_SavedSignal>[];
   for (final saved in savedPlaces.values) {
@@ -38,7 +41,7 @@ List<PlaceRecommendation> recommendPlaces({
     if (weight == 0) continue;
     savedSignals.add(_SavedSignal(saved.position, weight));
 
-    final theme = catalogById[saved.id]?.theme;
+    final theme = catalogById[saved.id]?.theme ?? saved.theme;
     if (theme == null) continue;
     final previous = themeSignals[theme];
     themeSignals[theme] = _ThemeSignal(

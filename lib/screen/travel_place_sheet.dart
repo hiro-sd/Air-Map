@@ -53,7 +53,7 @@ class _TravelPlaceSheet extends ConsumerWidget {
                   radius: 26,
                   backgroundColor: colors.primaryContainer,
                   child: Icon(
-                    _iconFor(curated?.theme),
+                    _iconFor(curated?.theme ?? saved.theme),
                     color: colors.onPrimaryContainer,
                   ),
                 ),
@@ -99,6 +99,17 @@ class _TravelPlaceSheet extends ConsumerWidget {
               ),
               Text('${l10n.source_checked_on}: ${curated!.reviewedOn}',
                   style: Theme.of(context).textTheme.bodySmall),
+            ],
+            if (curated == null && saved.sourceUrl != null) ...[
+              const SizedBox(height: 18),
+              if (saved.description != null) Text(saved.description!),
+              const SizedBox(height: 8),
+              TextButton.icon(
+                onPressed: () => _openSourceUrl(context, saved.sourceUrl!),
+                icon: const Icon(Icons.open_in_new, size: 18),
+                label: Text(
+                    '${l10n.place_source}: ${saved.sourceName ?? "Wikipedia"}'),
+              ),
             ],
             const SizedBox(height: 22),
             Wrap(
@@ -199,8 +210,12 @@ class _TravelPlaceSheet extends ConsumerWidget {
   }
 
   Future<void> _openSource(BuildContext context, TravelPlace place) async {
+    await _openSourceUrl(context, place.sourceUrl);
+  }
+
+  Future<void> _openSourceUrl(BuildContext context, String sourceUrl) async {
     try {
-      if (await launchUrl(Uri.parse(place.sourceUrl),
+      if (await launchUrl(Uri.parse(sourceUrl),
           mode: LaunchMode.externalApplication)) {
         return;
       }

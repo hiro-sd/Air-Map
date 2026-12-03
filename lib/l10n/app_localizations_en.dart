@@ -1067,4 +1067,67 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get yonaguni_airport_snippet =>
       'An airport located in Yonaguni, Okinawa Prefecture';
+
+  @override
+  String get external_pilot_button => 'Discover around here';
+
+  @override
+  String get external_pilot_title => 'Places across Japan';
+
+  @override
+  String get external_pilot_intro =>
+      'Find geotagged Wikipedia articles around the map center. Compare the same candidates using fixed rules and AI.';
+
+  @override
+  String get external_pilot_loading => 'Loading nearby places…';
+
+  @override
+  String get external_pilot_error =>
+      'Could not load places. Check your connection and try again.';
+
+  @override
+  String get external_pilot_retry => 'Retry';
+
+  @override
+  String get external_pilot_empty => 'No matching candidates were found.';
+
+  @override
+  String external_pilot_counts(int rawCount, int filteredCount) {
+    return '$rawCount retrieved · $filteredCount candidates ranked';
+  }
+
+  @override
+  String external_pilot_partial(int successfulSearches, int totalSearches) {
+    return 'Showing results from $successfulSearches of $totalSearches search points. The others could not be loaded.';
+  }
+
+  @override
+  String get external_pilot_source_note =>
+      'Candidates and short descriptions: Wikipedia / Wikidata. Title-based categories are provisional. Check the source and current access before visiting.';
+
+  @override
+  String get external_outside_japan =>
+      'The map center is outside Japan\'s land area. Move to a place in Japan.';
+
+  @override
+  String get external_zoom_in =>
+      'The search area is too wide. Zoom in to a town in Japan.';
+
+  @override
+  String get external_rules_tab => 'Fixed rules';
+
+  @override
+  String get external_ai_tab => 'AI selection';
+
+  @override
+  String get external_ai_unconfigured =>
+      'AI is not connected yet. Configure an API key on a secure server to compare results.';
+
+  @override
+  String get external_ai_error =>
+      'AI did not return valid candidates. Check the connection and server settings.';
+
+  @override
+  String get external_ai_note =>
+      'AI can select only IDs from the real candidate list. AI-written reasons should be checked against the source.';
 }
