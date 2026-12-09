@@ -37,7 +37,7 @@ List<PlaceRecommendation> recommendPlaces({
   final themeSignals = <PlaceTheme, _ThemeSignal>{};
   final savedSignals = <_SavedSignal>[];
   for (final saved in savedPlaces.values) {
-    final weight = _interestWeight(saved);
+    final weight = recommendationWeight(saved);
     if (weight == 0) continue;
     savedSignals.add(_SavedSignal(saved.position, weight));
 
@@ -64,7 +64,7 @@ List<PlaceRecommendation> recommendPlaces({
     final theme = themeSignals[place.theme];
     var nearScore = 0;
     for (final saved in savedSignals) {
-      final distanceKm = _distanceKm(saved.position, place.position);
+      final distanceKm = placeDistanceKm(saved.position, place.position);
       final distanceScore = distanceKm <= 30
           ? 5
           : distanceKm <= 120
@@ -163,7 +163,7 @@ _Candidate _pickDiverse(
   return eligible.first;
 }
 
-int _interestWeight(SavedPlace saved) {
+int recommendationWeight(SavedPlace saved) {
   final statusWeight = switch (saved.status) {
     VisitStatus.wantToGo => 3,
     VisitStatus.visited => 1,
@@ -200,7 +200,7 @@ class _Candidate {
   final int rotationOrder;
 }
 
-double _distanceKm(LatLng a, LatLng b) {
+double placeDistanceKm(LatLng a, LatLng b) {
   const radiusKm = 6371.0;
   final latitudeDelta = _radians(b.latitude - a.latitude);
   final longitudeDelta = _radians(b.longitude - a.longitude);

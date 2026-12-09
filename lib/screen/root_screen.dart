@@ -10,6 +10,7 @@ import 'package:ticket_app/screen/airport_candidates_sheet.dart';
 import 'package:ticket_app/screen/search_flight_screen.dart';
 import 'package:ticket_app/l10n/app_localizations.dart';
 import 'package:ticket_app/screen/settings_screen.dart';
+import 'package:ticket_app/state/personalized_discovery.dart';
 
 final indexProvider = StateProvider<int>((ref) => 0);
 
@@ -19,6 +20,8 @@ class Root extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final index = ref.watch(indexProvider);
+    // マイマップを表示している間の保存も監視する。
+    ref.listen(personalizedDiscoveryProvider, (_, __) {});
 
     // アイテムたち
     final items = [

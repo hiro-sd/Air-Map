@@ -73,6 +73,7 @@ void main() {
         _page(2, '日枝神社', 35.674, 139.739),
         _page(3, '東京駅', 35.681, 139.767),
         _page(4, '大沼公園', 42.0, 140.0),
+        _page(5, '宮城県', 35.68, 139.75),
       ]);
     });
     final result = await const JapanExternalPlacesRepository().fetch(
@@ -81,7 +82,7 @@ void main() {
       client: client,
     );
     expect(result.successfulSearches, 3);
-    expect(result.rawCount, 12);
+    expect(result.rawCount, 15);
     expect(result.places.map((p) => p.nameJa), ['日枝神社', '旧芝離宮恩賜庭園']);
     expect(result.places.first.region.nameJa, '東京都');
     expect(result.places.first.teaserJa, '東京都の歴史的な神社');

@@ -48,6 +48,9 @@ class _ExternalRecommendationsScreenState
     _showAi = false;
     _aiLoading = false;
     _future = _fetch();
+    // FutureBuilder が次のフレームで購読する前に失敗する場合がある。
+    // 元の Future のエラーは FutureBuilder で画面に表示する。
+    _future.ignore();
   }
 
   Future<_Loaded> _fetch() async {
@@ -129,7 +132,10 @@ class _ExternalRecommendationsScreenState
             );
           }
           if (snapshot.hasError) {
-            final message = switch (snapshot.error) {
+            final error = snapshot.error;
+            final mustChangeMap =
+                error is MapTooWideException || error is OutsideJapanException;
+            final message = switch (error) {
               OutsideJapanException() => l10n.external_outside_japan,
               MapTooWideException() => l10n.external_zoom_in,
               _ => l10n.external_pilot_error,
@@ -141,8 +147,11 @@ class _ExternalRecommendationsScreenState
                   Text(message, textAlign: TextAlign.center),
                   const SizedBox(height: 16),
                   FilledButton(
-                    onPressed: () => setState(_load),
-                    child: Text(l10n.external_pilot_retry),
+                    onPressed: mustChangeMap
+                        ? () => Navigator.of(context).pop()
+                        : () => setState(_load),
+                    child: Text(
+                        mustChangeMap ? l10n.close : l10n.external_pilot_retry),
                   ),
                 ]),
               ),

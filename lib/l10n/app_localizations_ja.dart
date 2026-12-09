@@ -48,9 +48,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get recommended_places => 'あなたへの旅の種';
 
   @override
-  String get today_discoveries => '今日の旅の種';
-
-  @override
   String get show_recommendations => 'おすすめ';
 
   @override
@@ -79,9 +76,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get no_curated_places => 'この辺りの紹介スポットは準備中。長押しで自分の場所を追加できます。';
-
-  @override
-  String get curated_note => '最初の試作では一部の地域だけを紹介しています';
 
   @override
   String get unexpected_place => 'ちょっと意外';
@@ -958,6 +952,30 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get yonaguni_airport_snippet => '沖縄県八重山郡与那国町にある空港';
+
+  @override
+  String get discovery_starter_title => '定番スポット';
+
+  @override
+  String get discovery_starter_hint => '気になる場所をマイマップに保存すると、おすすめが更新されます。';
+
+  @override
+  String get discovery_ai_title => 'AIのおすすめ';
+
+  @override
+  String get discovery_updating => 'マイマップから新しい候補を探しています…';
+
+  @override
+  String get discovery_ai_hint => 'マイマップの好みに合わせて選びました。';
+
+  @override
+  String get discovery_rules_hint => 'AI未接続。マイマップに合わせてアプリ内で選びました。';
+
+  @override
+  String get discovery_ai_fallback => 'AIに接続できなかったため、アプリ内のルールで表示しています。';
+
+  @override
+  String get discovery_lookup_error => '新しい候補を取得できませんでした。';
 
   @override
   String get external_pilot_button => 'この地域から見つける';

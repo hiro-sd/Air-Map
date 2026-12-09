@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:http/http.dart' as http;
+import 'package:ticket_app/functions/recommend_places.dart';
 import 'package:ticket_app/model/saved_place.dart';
 import 'package:ticket_app/model/travel_place.dart';
 
@@ -25,20 +26,23 @@ Map<String, Object> buildAiRecommendationRequest({
 }) {
   final catalogById = {for (final place in catalog) place.id: place};
   final saved = savedPlaces.values.where((place) {
-    return place.status != VisitStatus.none || place.isFavorite;
+    return recommendationWeight(place) > 0;
   }).toList()
-    ..sort((a, b) => _weight(b).compareTo(_weight(a)));
+    ..sort((a, b) {
+      final weight = recommendationWeight(b).compareTo(recommendationWeight(a));
+      return weight == 0 ? a.id.compareTo(b.id) : weight;
+    });
   return {
     'saved': [
       for (final place in saved.take(20))
         {
           // 自分で地図に追加した場所の名前は個人的な情報の可能性がある。
-          'name': place.isCustom ? '個人登録地点' : place.title,
+          'name': place.isCustom ? '個人登録地点' : _short(place.title, 100),
           'theme':
               (catalogById[place.id]?.theme ?? place.theme)?.name ?? 'unknown',
           'status': place.status.name,
           'favorite': place.isFavorite,
-          'weight': _weight(place),
+          'weight': recommendationWeight(place),
           if (!place.isCustom)
             'description': _short(
                 catalogById[place.id]?.teaserJa ?? place.description ?? ''),
@@ -58,16 +62,8 @@ Map<String, Object> buildAiRecommendationRequest({
   };
 }
 
-int _weight(SavedPlace saved) =>
-    switch (saved.status) {
-      VisitStatus.wantToGo => 3,
-      VisitStatus.visited => 1,
-      VisitStatus.none => 0,
-    } +
-    (saved.isFavorite ? 4 : 0);
-
-String _short(String text) =>
-    text.length <= 120 ? text : text.substring(0, 120);
+String _short(String text, [int maxLength = 120]) =>
+    text.length <= maxLength ? text : text.substring(0, maxLength);
 
 class AiPlaceRecommendationsRepository {
   const AiPlaceRecommendationsRepository();

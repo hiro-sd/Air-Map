@@ -56,6 +56,27 @@ class JapanExternalPlacesRepository {
       LatLng(center.latitude + spanLat * .25, center.longitude - spanLon * .25),
       LatLng(center.latitude - spanLat * .25, center.longitude + spanLon * .25),
     ].where((point) => regions.prefectureAt(point) != null).toList();
+    return _fetchAt(anchors, regions, client, excludedNames);
+  }
+
+  /// 推薦用の検索地点は表示中の地図に依存しない。
+  Future<ExternalPlacesResult> fetchNear(
+    LatLng center, {
+    http.Client? client,
+  }) async {
+    final regions = await JapanRegionIndex.load();
+    if (regions.prefectureAt(center) == null) {
+      throw const OutsideJapanException();
+    }
+    return _fetchAt([center], regions, client, const {});
+  }
+
+  Future<ExternalPlacesResult> _fetchAt(
+    List<LatLng> anchors,
+    JapanRegionIndex regions,
+    http.Client? client,
+    Set<String> excludedNames,
+  ) async {
     final httpClient = client ?? http.Client();
     final pages = <int, _Candidate>{};
     var rawCount = 0;
@@ -209,7 +230,8 @@ Future<Map<int, _ArticleDetail>> _fetchDetails(
   return details;
 }
 
-final _excludedDescription = RegExp(r'^(日本の)?(企業|学校|大学|病院|鉄道駅|道路|トンネル)');
+final _excludedDescription =
+    RegExp(r'^(日本の)?(企業|学校|大学|病院|鉄道駅|道路|トンネル|都道府県|行政区画|地方公共団体)');
 
 TravelPlace _toPlace(_Candidate candidate, String description) {
   final teaser = description.isEmpty ? '記事の説明はありません' : description;
@@ -240,7 +262,7 @@ TravelPlace _toPlace(_Candidate candidate, String description) {
 }
 
 PlaceTheme? _classifyTitle(String title) {
-  if (RegExp(r'駅|学校|大学|病院|ホテル|事件|企業|協会|警察|消防|トンネル|映画館|区役所|市役所|年表|空港|区$|市$')
+  if (RegExp(r'駅|学校|大学|病院|ホテル|事件|企業|協会|警察|消防|トンネル|映画館|区役所|市役所|年表|空港|^北海道$|[都府県郡区市]$')
       .hasMatch(title)) {
     return null;
   }

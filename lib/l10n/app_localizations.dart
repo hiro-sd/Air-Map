@@ -176,12 +176,6 @@ abstract class AppLocalizations {
   /// **'Ideas for you'**
   String get recommended_places;
 
-  /// No description provided for @today_discoveries.
-  ///
-  /// In en, this message translates to:
-  /// **'Today\'s discoveries'**
-  String get today_discoveries;
-
   /// No description provided for @show_recommendations.
   ///
   /// In en, this message translates to:
@@ -241,12 +235,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No featured places here yet. Long-press to add your own place.'**
   String get no_curated_places;
-
-  /// No description provided for @curated_note.
-  ///
-  /// In en, this message translates to:
-  /// **'This early preview features a few selected regions'**
-  String get curated_note;
 
   /// No description provided for @unexpected_place.
   ///
@@ -1975,6 +1963,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'An airport located in Yonaguni, Okinawa Prefecture'**
   String get yonaguni_airport_snippet;
+
+  /// No description provided for @discovery_starter_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Classic spots'**
+  String get discovery_starter_title;
+
+  /// No description provided for @discovery_starter_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Save a place to My Map to update your suggestions.'**
+  String get discovery_starter_hint;
+
+  /// No description provided for @discovery_ai_title.
+  ///
+  /// In en, this message translates to:
+  /// **'AI recommendations'**
+  String get discovery_ai_title;
+
+  /// No description provided for @discovery_updating.
+  ///
+  /// In en, this message translates to:
+  /// **'Looking for new places based on My Map…'**
+  String get discovery_updating;
+
+  /// No description provided for @discovery_ai_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected using your My Map preferences.'**
+  String get discovery_ai_hint;
+
+  /// No description provided for @discovery_rules_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'AI is not configured. Showing suggestions based on My Map.'**
+  String get discovery_rules_hint;
+
+  /// No description provided for @discovery_ai_fallback.
+  ///
+  /// In en, this message translates to:
+  /// **'AI was unavailable. Showing suggestions selected by the app’s rules.'**
+  String get discovery_ai_fallback;
+
+  /// No description provided for @discovery_lookup_error.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not find new candidates.'**
+  String get discovery_lookup_error;
 
   /// No description provided for @external_pilot_button.
   ///

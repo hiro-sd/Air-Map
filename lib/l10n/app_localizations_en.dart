@@ -48,9 +48,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get recommended_places => 'Ideas for you';
 
   @override
-  String get today_discoveries => 'Today\'s discoveries';
-
-  @override
   String get show_recommendations => 'For you';
 
   @override
@@ -81,10 +78,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get no_curated_places =>
       'No featured places here yet. Long-press to add your own place.';
-
-  @override
-  String get curated_note =>
-      'This early preview features a few selected regions';
 
   @override
   String get unexpected_place => 'A little surprise';
@@ -1067,6 +1060,33 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get yonaguni_airport_snippet =>
       'An airport located in Yonaguni, Okinawa Prefecture';
+
+  @override
+  String get discovery_starter_title => 'Classic spots';
+
+  @override
+  String get discovery_starter_hint =>
+      'Save a place to My Map to update your suggestions.';
+
+  @override
+  String get discovery_ai_title => 'AI recommendations';
+
+  @override
+  String get discovery_updating => 'Looking for new places based on My Map…';
+
+  @override
+  String get discovery_ai_hint => 'Selected using your My Map preferences.';
+
+  @override
+  String get discovery_rules_hint =>
+      'AI is not configured. Showing suggestions based on My Map.';
+
+  @override
+  String get discovery_ai_fallback =>
+      'AI was unavailable. Showing suggestions selected by the app’s rules.';
+
+  @override
+  String get discovery_lookup_error => 'Could not find new candidates.';
 
   @override
   String get external_pilot_button => 'Discover around here';
